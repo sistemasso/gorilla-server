@@ -1,0 +1,253 @@
+const CATALOG = [{"id":"LBAAA.","name":"TREE PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAB.","name":"BOWTIE","slot":"badge","cost":500,"parts":[]},{"id":"LBAAC.","name":"BASIC SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAD.","name":"ADMINISTRATOR BADGE","slot":"badge","cost":null,"parts":[]},{"id":"LBAAF.","name":"CRYSTALS PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAG.","name":"CANYON PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAH.","name":"CITY PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAI.","name":"GORILLA PIN","slot":"badge","cost":2000,"parts":[]},{"id":"LBAAJ.","name":"NECK SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LFAAA.","name":"BIG EYEBROWS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAB.","name":"NOSE RING","slot":"face","cost":1000,"parts":[]},{"id":"LFAAC.","name":"BASIC EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAD.","name":"TRIPLE EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAE.","name":"EYEBROW STUD","slot":"face","cost":1000,"parts":[]},{"id":"LFAAF.","name":"TRIANGLE SUNGLASSES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAG.","name":"SKULL MASK","slot":"face","cost":2200,"parts":[]},{"id":"LFAAH.","name":"RIGHT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAI.","name":"LEFT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAJ.","name":"DOUBLE EYEPATCH","slot":"face","cost":1000,"parts":[]},{"id":"LFAAK.","name":"GOGGLES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAL.","name":"SURGICAL MASK","slot":"face","cost":500,"parts":[]},{"id":"LFAAM.","name":"TORTOISESHELL SUNGLASSES","slot":"face","cost":1000,"parts":[]},{"id":"LFAAN.","name":"AVIATORS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAO.","name":"ROUND SUNGLASSES","slot":"face","cost":1500,"parts":[]},{"id":"LHAAA.","name":"BANANA HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAB.","name":"CAT EARS","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAC.","name":"PARTY HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAD.","name":"USHANKA","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAE.","name":"SWEATBAND","slot":"hat","cost":500,"parts":[]},{"id":"LHAAF.","name":"BASEBALL CAP","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAH.","name":"FOREHEAD MIRROR","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAI.","name":"PINEAPPLE HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAJ.","name":"WITCH HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAK.","name":"COCONUT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAL.","name":"SUNHAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAM.","name":"CLOCHE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAN.","name":"COWBOY HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAO.","name":"FEZ","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAP.","name":"TOP HAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAQ.","name":"BASIC BEANIE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAR.","name":"WHITE FEDORA","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAS.","name":"FLOWER CROWN","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAG.","name":"GOLDEN HEAD","slot":"hat","cost":500000,"parts":[]},{"id":"LBAAE.","name":"EARLY ACCESS","slot":"badge","cost":null,"parts":[]},{"id":"LBAAK.","name":"MOD STICK","slot":"badge","cost":null,"parts":[]},{"id":"LHAAT.","name":"PAPERBAG HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAU.","name":"PUMPKIN HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAV.","name":"CLOWN WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAW.","name":"VAMPIRE WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAX.","name":"WEREWOLF EARS","slot":"hat","cost":null,"parts":[]},{"id":"LHAAY.","name":"STAR PRINCESS TIARA","slot":"hat","cost":null,"parts":[]},{"id":"LHAAZ.","name":"PIRATE BANDANA","slot":"hat","cost":1500,"parts":[]},{"id":"LFAAP.","name":"WITCH NOSE","slot":"face","cost":1000,"parts":[]},{"id":"LFAAQ.","name":"MUMMY WRAP","slot":"face","cost":1500,"parts":[]},{"id":"LFAAR.","name":"CLOWN NOSE","slot":"face","cost":null,"parts":[]},{"id":"LFAAS.","name":"VAMPIRE FANGS","slot":"face","cost":null,"parts":[]},{"id":"LFAAT.","name":"WEREWOLF FACE","slot":"face","cost":null,"parts":[]},{"id":"LFAAU.","name":"STAR PRINCESS GLASSES","slot":"face","cost":null,"parts":[]},{"id":"LBAAL.","name":"CLOWN FRILL","slot":"badge","cost":null,"parts":[]},{"id":"LBAAM.","name":"VAMPIRE COLLAR","slot":"badge","cost":null,"parts":[]},{"id":"LBAAN.","name":"WEREWOLF CLAWS","slot":"badge","cost":null,"parts":[]},{"id":"LBAAO.","name":"STAR PRINCESS WAND","slot":"badge","cost":null,"parts":[]},{"id":"LSAAA.","name":"CLOWN SET","slot":"set","cost":4500,"parts":["CLOWN WIG","CLOWN NOSE","CLOWN FRILL"]},{"id":"LSAAB.","name":"VAMPIRE SET","slot":"set","cost":4500,"parts":["VAMPIRE WIG","VAMPIRE FANGS","VAMPIRE COLLAR"]},{"id":"LSAAC.","name":"WEREWOLF SET","slot":"set","cost":4500,"parts":["WEREWOLF EARS","WEREWOLF FACE","WEREWOLF CLAWS"]},{"id":"LSAAD.","name":"STAR PRINCESS SET","slot":"set","cost":4500,"parts":["STAR PRINCESS TIARA","STAR PRINCESS GLASSES","STAR PRINCESS WAND"]}];
+const catalogById = new Map(CATALOG.map(item=>[item.id,item]));
+export const schema = `
+CREATE TABLE IF NOT EXISTS accounts (user_id TEXT PRIMARY KEY, balance INTEGER NOT NULL DEFAULT 5000 CHECK(balance >= 0));
+CREATE TABLE IF NOT EXISTS purchases (user_id TEXT NOT NULL, item_id TEXT NOT NULL, cost INTEGER NOT NULL CHECK(cost >= 0), purchased_at INTEGER NOT NULL, PRIMARY KEY(user_id,item_id));
+CREATE TABLE IF NOT EXISTS inventory (user_id TEXT NOT NULL, item_id TEXT NOT NULL, PRIMARY KEY(user_id,item_id));
+CREATE TABLE IF NOT EXISTS equipment (user_id TEXT NOT NULL, slot TEXT NOT NULL, item_id TEXT NOT NULL, PRIMARY KEY(user_id,slot));
+CREATE TABLE IF NOT EXISTS mod_rock_grants (user_id TEXT PRIMARY KEY, granted_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS passive_rock_claims (user_id TEXT PRIMARY KEY, last_claim INTEGER NOT NULL);
+CREATE TRIGGER IF NOT EXISTS purchase_funds BEFORE INSERT ON purchases BEGIN
+  SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM accounts WHERE user_id=NEW.user_id AND balance>=NEW.cost) THEN RAISE(ABORT, 'Insufficient sy rocks') END;
+END;
+CREATE TRIGGER IF NOT EXISTS purchase_debit AFTER INSERT ON purchases BEGIN
+  UPDATE accounts SET balance=balance-NEW.cost WHERE user_id=NEW.user_id;
+END;
+`;
+const PASSIVE_ROCKS=50, PASSIVE_INTERVAL_MS=60000;   // +50 sy rocks por minuto
+async function account(db,userId) {
+  const wallet=await db.prepare('SELECT balance FROM accounts WHERE user_id=?').bind(userId).first();
+  const {results:inventory}=await db.prepare('SELECT item_id FROM inventory WHERE user_id=?').bind(userId).all();
+  const {results:equipment}=await db.prepare('SELECT slot,item_id FROM equipment WHERE user_id=?').bind(userId).all();
+  return {balance:wallet.balance,owned:inventory.map(row=>row.item_id),equipment:Object.fromEntries(equipment.map(row=>[row.slot,row.item_id]))};
+}
+const players = new Map();
+const connections = new Map();
+const matches = new Map();
+const controllers = new Map();
+const controllerByHost = new Map();
+const bannedUsers = new Set();
+const now = () => Date.now();
+const distance = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
+const validVector = (v, size, bound) => Array.isArray(v) && v.length === size && v.every(x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= bound);
+const pack = p => ({id: p.id, playerId:p.playerId, username: p.username, name: p.name, area: p.area, mode: p.mode, pose: p.pose, material: p.material, color: p.color, cosmetics:p.cosmetics || []});
+function members(key) { return [...players.values()].filter(p => p.match === key); }
+function sendMatch(key, message, except) { for (const p of members(key)) if (p.id !== except) connections.get(p.id)?.send(message); }
+function state(key) {
+  const match = matches.get(key);
+  if (!match) return;
+  sendMatch(key, {type: 'game', tag: match.tag, it: match.it, infected: [...match.infected], restart: match.restart, lastTag: match.lastTag, players: members(key).map(p => [p.id, p.material]), t: now()});
+}
+function updateGame(key) {
+  const list = members(key);
+  if (!list.length) { matches.delete(key); return; }
+  let m = matches.get(key);
+  if (!m) { m = {tag: list.length < 4, it: null, infected: new Set(), lastTag: now(), restart: 0}; matches.set(key, m); }
+  if (list[0].mode === 'casual') { list.forEach(p => p.material = 0); state(key); return; }
+  const tag = list.length < 4;
+  if (tag !== m.tag) { m.tag = tag; m.it = null; m.infected.clear(); m.restart = 0; }
+  m.infected = new Set([...m.infected].filter(id => list.some(p => p.id === id)));
+  if (tag && !list.some(p => p.id === m.it)) { m.it = list[Math.floor(Math.random()*list.length)].id; m.lastTag = now(); }
+  if (!tag && !m.infected.size) { m.infected.add(list[Math.floor(Math.random()*list.length)].id); m.lastTag = now(); }
+  for (const p of list) p.material = tag ? (p.id === m.it ? 1 : 0) : m.infected.has(p.id) ? 2 : 0;
+  if (!tag && m.infected.size === list.length && !m.restart) m.restart = now() + 5000;
+  state(key);
+}
+function leave(p) {
+  const key = p.match;
+  if (!key) return;
+  p.match = null;
+  sendMatch(key, {type: 'left', id: p.id});
+  updateGame(key);
+}
+function join(p, area, mode, code) {
+  leave(p);
+  const base = code ? 'private:' + code + ':' + area + ':' + mode : area + ':' + mode + ':' + p.queue;
+  let index = 0;
+  while (members(base + ':' + index).length >= 10) index++;
+  p.match = base + ':' + index; p.area = area; p.mode = mode;
+  p.pose = null; p.material = 0;
+  connections.get(p.id)?.send({type: 'welcome', id: p.id, match: p.match, area: p.area, mode: p.mode, players: members(p.match).filter(x => x.id !== p.id).map(pack), t: now()});
+  sendMatch(p.match, {type: 'join', player: pack(p)}, p.id);
+  updateGame(p.match);
+}
+export const room = {
+  tickMs: 50,
+  onConnect(conn) {
+    connections.set(conn.id, conn);
+    const p = {id: conn.id, username: conn.username, name: conn.username || 'GORILLA', area: 'forest', mode: 'tag', queue: 'DEFAULT', color: [0,0,0], material: 0, pose: null, lastInput: 0, dirty: true};
+    players.set(conn.id, p);
+    conn.send({type: 'connected', id: conn.id});
+  },
+  onMessage(conn, message, room) {
+    const p = players.get(conn.id);
+    if (!p || typeof message !== 'string' || message.length > 20000) return;
+    let input;
+    try { input = JSON.parse(message); } catch { return; }
+    if (input.type === 'controller-host' && /^[a-f0-9]{32}$/.test(input.token || '')) {
+      const old = controllerByHost.get(conn.id);
+      if (old) {const link=controllers.get(old); if(link?.phone) connections.get(link.phone)?.send({type:'controller-error',message:'Pairing code replaced.'}); controllers.delete(old);}
+      controllerByHost.set(conn.id, input.token);
+      controllers.set(input.token, {host: conn.id, phone: null, hand: 0});
+      return;
+    }
+    if (input.type === 'controller-join' && /^[a-f0-9]{32}$/.test(input.token || '')) {
+      const link = controllers.get(input.token);
+      if (!link || !players.has(link.host) || link.phone) {conn.send({type:'controller-error', message:'Pairing code expired or already in use.'}); return;}
+      link.phone = conn.id; p.role = 'controller';
+      conn.send({type:'controller-ready', hand:link.hand});
+      connections.get(link.host)?.send({type:'controller-connected', hand:link.hand});
+      return;
+    }
+    if (p.role === 'controller') {
+      const link = [...controllers.values()].find(item => item.phone === conn.id);
+      if (!link) return;
+      if (input.type === 'controller-select' && [0,1].includes(input.hand)) {link.hand=input.hand; connections.get(link.host)?.send({type:'controller-connected',hand:link.hand}); conn.send({type:'controller-ready',hand:link.hand});}
+      if (input.type === 'controller-calibrate') connections.get(link.host)?.send({type:'controller-calibrate',hand:link.hand});
+      if (input.type === 'controller-pose' && validVector(input.pose, 3, 360)) connections.get(link.host)?.send({type:'controller-pose', hand:link.hand, pose:input.pose});
+      if (input.type === 'controller-disconnect') {link.phone = null; connections.get(link.host)?.send({type:'controller-disconnected', hand:link.hand});}
+      return;
+    }
+    if (input.type === 'controller-assign' && /^[a-f0-9]{32}$/.test(input.token || '') && [0,1].includes(input.hand)) {
+      const link = controllers.get(input.token);
+      if (link?.host === conn.id) {link.hand = input.hand; if (link.phone) connections.get(link.phone)?.send({type:'controller-ready', hand:link.hand}); conn.send({type:'controller-connected', hand:link.hand});}
+      return;
+    }
+    if (input.type === 'join') {
+      if (p.username && bannedUsers.has(p.username.toLowerCase())) {conn.send({type:'moderation',action:'banned'}); return;}
+      if (p.lastJoin && now()-p.lastJoin < 1000) return;
+      if (/^RUN-[A-F0-9]{12}$/.test(input.playerId || '')) {p.playerId=input.playerId; if(p.match)sendMatch(p.match,{type:'identity',id:p.id,playerId:p.playerId});}
+      const requestedArea = input.area === 'cosmetics' ? 'city' : input.area;
+      const area = ['forest','cave','canyon','city'].includes(requestedArea) ? requestedArea : 'forest';
+      const mode = area === 'city' || input.mode === 'casual' ? 'casual' : 'tag';
+      const code = String(input.code || '').toUpperCase();
+      if (code && !/^[A-Z0-9]{1,12}$/.test(code)) return;
+      p.queue = ['DEFAULT','COMPETITIVE','CASUAL'].includes(input.queue) ? input.queue : 'DEFAULT';
+      p.lastJoin = now(); join(p, area, mode, code);
+    } else if (input.type === 'moderate' && p.username?.toLowerCase() === 'coolbean' && ['kick','ban'].includes(input.action)) {
+      const target=players.get(String(input.target));
+      if (!target || target.id===p.id || !target.username) return;
+      if (input.action==='ban') bannedUsers.add(target.username.toLowerCase());
+      connections.get(target.id)?.send({type:'moderation',action:input.action});
+      leave(target);
+    } else if (input.type === 'color' && validVector(input.color, 3, 1) && input.color.every(v => v >= 0)) {
+      p.color = input.color.map(v => Math.round(v * 1000) / 1000);
+      if (p.match) sendMatch(p.match, {type: 'identity', id: p.id, color: p.color});
+    } else if (input.type === 'leave') leave(p);
+    else if (input.type === 'name') {
+      p.name = room.censor(String(input.name || '').toUpperCase()).slice(0, 12) || p.name;
+      if (p.match) sendMatch(p.match, {type: 'identity', id: p.id, name: p.name});
+    } else if (input.type === 'cosmetics') {
+      if (!Array.isArray(input.cosmetics) || input.cosmetics.length > 12 || input.cosmetics.some(name => typeof name !== 'string' || name.length > 100)) return;
+      p.cosmetics = [...new Set(input.cosmetics)].slice(0,12);
+      if (p.match) sendMatch(p.match, {type:'identity', id:p.id, cosmetics:p.cosmetics});
+    } else if (input.type === 'pose' && p.match) {
+      const t = now(), pose = input.pose;
+      if (!pose || !validVector(pose.h, 3, 2000) || !validVector(pose.q, 4, 1.01) || !validVector(pose.l, 3, 2000) || !validVector(pose.r, 3, 2000) || !validVector(pose.lq, 4, 1.01) || !validVector(pose.rq, 4, 1.01)) return;
+      if (t-p.lastInput < 40 || distance(pose.h, pose.l) > 2 || distance(pose.h, pose.r) > 2) return;
+      if (p.pose && distance(pose.h, p.pose.h) > 12*Math.min(1, (t-p.lastInput)/1000)+0.5) { conn.send({type: 'correction', head: p.pose.h}); return; }
+      p.pose = Object.fromEntries(['h','q','l','r','lq','rq'].map(key => [key, pose[key].map(v => Math.round(v*1000)/1000)]));
+      p.pose.f = [0,1].map(i => [0,1,2].map(j => Math.max(0, Math.min(1, Number(pose.f?.[i]?.[j]) || 0))));
+      p.lastInput = t; p.dirty = true;
+    } else if (input.type === 'signal' && p.match) {
+      const target = players.get(String(input.to));
+      if (!target || target.match !== p.match || JSON.stringify(input.signal).length > 16000) return;
+      connections.get(target.id)?.send({type: 'signal', from: p.id, signal: input.signal});
+    }
+  },
+  onTick() {
+    const t = now();
+    for (const [key, m] of matches) {
+      const list = members(key);
+      if (list[0]?.mode !== 'casual') {
+        if (m.restart && t >= m.restart) { m.infected.clear(); m.restart = 0; updateGame(key); }
+        else if (!m.restart && t-m.lastTag >= 5000) {
+          let changed = false;
+          for (const a of list) {
+            if (!a.pose || (m.tag ? a.id !== m.it : !m.infected.has(a.id))) continue;
+            for (const b of list) {
+              if (a.id === b.id || !b.pose || (!m.tag && m.infected.has(b.id))) continue;
+              const body = [b.pose.h[0], b.pose.h[1]-0.35, b.pose.h[2]];
+              if (Math.min(distance(a.pose.l, b.pose.h), distance(a.pose.r, b.pose.h), distance(a.pose.l, body), distance(a.pose.r, body)) > 0.5) continue;
+              if (m.tag) m.it = b.id; else m.infected.add(b.id);
+              m.lastTag = t; changed = true;
+              sendMatch(key, {type: 'tagged', by: a.id, id: b.id, t});
+              break;
+            }
+            if (changed) break;
+          }
+          if (changed) updateGame(key);
+        }
+      }
+      const changed = list.filter(p => p.dirty && p.pose);
+      if (changed.length) {
+        sendMatch(key, {type: 'snapshot', t, players: changed.map(p => ({id: p.id, pose: p.pose}))});
+        changed.forEach(p => p.dirty = false);
+      }
+    }
+  },
+  onClose(conn) {
+    const p = players.get(conn.id);
+    const hostedToken = controllerByHost.get(conn.id);
+    if (hostedToken) {const link=controllers.get(hostedToken); if (link?.phone) connections.get(link.phone)?.send({type:'controller-error',message:'Game connection closed.'}); controllers.delete(hostedToken); controllerByHost.delete(conn.id);}
+    for (const [token, link] of controllers) if (link.phone === conn.id) {link.phone=null; connections.get(link.host)?.send({type:'controller-disconnected',hand:link.hand});}
+    if (p) leave(p);
+    players.delete(conn.id); connections.delete(conn.id);
+  }
+};
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    if (path === '/api/catalog' && request.method === 'GET') return Response.json(CATALOG);
+    if (['/api/account','/api/purchase','/api/equip','/api/mod-grant','/api/passive-rocks'].includes(path)) {
+      const userId=request.headers.get('x-websim-user-id');
+      if (!userId || request.headers.get('x-websim-user-is-anonymous') === 'true') return Response.json({error:'Sign in to save purchases and receive your 5,000 starting sy rocks.'},{status:401});
+      const db=env.DB;
+      await db.prepare('INSERT INTO accounts (user_id) VALUES (?) ON CONFLICT(user_id) DO NOTHING').bind(userId).run();
+      if (path === '/api/account' && request.method === 'GET') return Response.json(await account(db,userId));
+      if (request.method !== 'POST') return Response.json({error:'Method not allowed'},{status:405});
+      let body;
+      try {body=await request.json();} catch {return Response.json({error:'Invalid JSON'},{status:400});}
+      if (path === '/api/passive-rocks') {
+        await db.prepare('CREATE TABLE IF NOT EXISTS passive_rock_claims (user_id TEXT PRIMARY KEY, last_claim INTEGER NOT NULL)').run();
+        const nowMs=Date.now();
+        // Só paga se já passou ~1 minuto desde o último pagamento (atômico: duas abas/requests não pagam em dobro).
+        const claim=await db.prepare('INSERT INTO passive_rock_claims (user_id,last_claim) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET last_claim=excluded.last_claim WHERE excluded.last_claim-passive_rock_claims.last_claim>=?').bind(userId,nowMs,PASSIVE_INTERVAL_MS-2000).run();
+        const granted=claim.meta.changes>0;
+        if (granted) await db.prepare('UPDATE accounts SET balance=balance+? WHERE user_id=?').bind(PASSIVE_ROCKS,userId).run();
+        return Response.json({...await account(db,userId),granted:granted?PASSIVE_ROCKS:0});
+      }
+      if (path === '/api/mod-grant') {
+        await db.prepare('CREATE TABLE IF NOT EXISTS mod_rock_grants (user_id TEXT PRIMARY KEY, granted_at INTEGER NOT NULL)').run();
+        const claim=await db.prepare('INSERT OR IGNORE INTO mod_rock_grants (user_id,granted_at) VALUES (?,?)').bind(userId,Date.now()).run();
+        if (claim.meta.changes) await db.prepare('UPDATE accounts SET balance=balance+5000 WHERE user_id=?').bind(userId).run();
+        return Response.json({...await account(db,userId),granted:claim.meta.changes>0});
+      }
+      const item=catalogById.get(body?.itemId);
+      if (path === '/api/purchase') {
+        if (!item || item.cost === null || item.cost<0) return Response.json({error:'This item is not sold for sy rocks.'},{status:400});
+        const grants=[item,...item.parts.map(name=>CATALOG.find(i=>i.name===name))].filter(Boolean);
+        try {
+          const result=await db.batch([
+            db.prepare('INSERT INTO purchases (user_id,item_id,cost,purchased_at) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM inventory WHERE user_id=? AND item_id=?)').bind(userId,item.id,item.cost,Date.now(),userId,item.id),
+            ...grants.map(grant=>db.prepare('INSERT OR IGNORE INTO inventory (user_id,item_id) SELECT ?,? WHERE EXISTS (SELECT 1 FROM purchases WHERE user_id=? AND item_id=?)').bind(userId,grant.id,userId,item.id))
+          ]);
+          return Response.json({...await account(db,userId),purchased:result[0].meta.changes>0});
+        } catch (error) {
+          if (/Insufficient (shiny|sy) rocks/.test(String(error.message))) return Response.json({error:'Not enough sy rocks.'},{status:409});
+          throw error;
+        }
+      }
+      const slot=body?.slot;
+      if (!['hat','face','badge'].includes(slot) || (body.itemId!==null && (!item || item.slot!==slot))) return Response.json({error:'Invalid equipment slot or item.'},{status:400});
+      if (body.itemId===null) await db.prepare('DELETE FROM equipment WHERE user_id=? AND slot=?').bind(userId,slot).run();
+      else {
+        const result=await db.prepare('INSERT INTO equipment (user_id,slot,item_id) SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM inventory WHERE user_id=? AND item_id=?) ON CONFLICT(user_id,slot) DO UPDATE SET item_id=excluded.item_id').bind(userId,slot,item.id,userId,item.id).run();
+        if (!result.meta.changes) return Response.json({error:'You do not own this item.'},{status:403});
+      }
+      return Response.json(await account(db,userId));
+    }
+    if (path === '/api/status' && request.method === 'GET') return Response.json({ok: true, transport: 'websim-room', connections: players.size, matches: matches.size, portComplete: false, hardwareVerified: false});
+    return Response.json({error: 'Not found'}, {status: 404});
+  }
+};
