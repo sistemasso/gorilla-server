@@ -28,6 +28,16 @@ const controllers = new Map();
 const controllerByHost = new Map();
 const bannedUsers = new Set();
 const now = () => Date.now();
+// ---- Fantasmas do Gorilla Tag: entre numa sala com o código DAISY09 / PBBV e há uma chance de o fantasma aparecer ----
+const GHOST_CODES = {DAISY09: 'daisy', DAISYDAISY: 'daisy', PBBV: 'pbbv'};
+const GHOST_CFG = {                       // pace = fica andando de lá pra cá (ms), walk = anda até a placa (ms), point = aponta pro nome antes de kikar (ms)
+  daisy: {name: 'DAISY09', pace: 0, walk: 30000, point: 8000},     // 30s + 8s = 38s, o tamanho da música
+  pbbv:  {name: 'PBBV', pace: 12000, walk: 20000, point: 8000}
+};
+const GHOST_CHANCE = 0.5;                 // chance de aparecer ao entrar na sala (1 = sempre, bom pra testar)
+const GHOST_DELAY = 3000;                 // ms entre entrar e o fantasma nascer
+const ghosts = new Map();                 // sala -> fantasma ativo
+const ghostMessage = g => ({type: 'ghost', event: 'spawn', kind: g.kind, seed: g.seed, start: g.start, pace: g.pace, walk: g.walk, point: g.point, victim: g.victim, t: now()});
 const distance = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
 const validVector = (v, size, bound) => Array.isArray(v) && v.length === size && v.every(x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= bound);
 const pack = p => ({id: p.id, playerId:p.playerId, username: p.username, name: p.name, area: p.area, mode: p.mode, pose: p.pose, material: p.material, color: p.color, cosmetics:p.cosmetics || []});
@@ -40,7 +50,7 @@ function state(key) {
 }
 function updateGame(key) {
   const list = members(key);
-  if (!list.length) { matches.delete(key); return; }
+  if (!list.length) { matches.delete(key); ghosts.delete(key); return; }
   let m = matches.get(key);
   if (!m) { m = {tag: list.length < 4, it: null, infected: new Set(), lastTag: now(), restart: 0}; matches.set(key, m); }
   if (list[0].mode === 'casual') { list.forEach(p => p.material = 0); state(key); return; }
@@ -70,6 +80,16 @@ function join(p, area, mode, code) {
   connections.get(p.id)?.send({type: 'welcome', id: p.id, match: p.match, area: p.area, mode: p.mode, players: members(p.match).filter(x => x.id !== p.id).map(pack), t: now()});
   sendMatch(p.match, {type: 'join', player: pack(p)}, p.id);
   updateGame(p.match);
+  const kind = GHOST_CODES[code];
+  if (kind) {
+    const old = ghosts.get(p.match);
+    if (old) connections.get(p.id)?.send(ghostMessage(old));      // quem entra depois já recebe o fantasma no ponto certo
+    else if (Math.random() < GHOST_CHANCE) {
+      const g = {kind, seed: Math.floor(Math.random() * 1e6), start: now() + GHOST_DELAY, victim: null, ...GHOST_CFG[kind]};
+      ghosts.set(p.match, g);
+      sendMatch(p.match, ghostMessage(g));
+    }
+  }
 }
 export const room = {
   tickMs: 50,
@@ -123,7 +143,7 @@ export const room = {
       const code = String(input.code || '').toUpperCase();
       if (code && !/^[A-Z0-9]{1,12}$/.test(code)) return;
       p.queue = ['DEFAULT','COMPETITIVE','CASUAL'].includes(input.queue) ? input.queue : 'DEFAULT';
-      p.lastJoin = now(); join(p, area, mode, code);
+      p.lastJoin = now(); p.pose = null; p.lastInput = 0; p.lastCorrection = 0; join(p, area, mode, code);
     } else if (input.type === 'moderate' && p.username?.toLowerCase() === 'coolbean' && ['kick','ban'].includes(input.action)) {
       const target=players.get(String(input.target));
       if (!target || target.id===p.id || !target.username) return;
@@ -144,8 +164,14 @@ export const room = {
     } else if (input.type === 'pose' && p.match) {
       const t = now(), pose = input.pose;
       if (!pose || !validVector(pose.h, 3, 2000) || !validVector(pose.q, 4, 1.01) || !validVector(pose.l, 3, 2000) || !validVector(pose.r, 3, 2000) || !validVector(pose.lq, 4, 1.01) || !validVector(pose.rq, 4, 1.01)) return;
-      if (t-p.lastInput < 40 || distance(pose.h, pose.l) > 2 || distance(pose.h, pose.r) > 2) return;
-      if (p.pose && distance(pose.h, p.pose.h) > 12*Math.min(1, (t-p.lastInput)/1000)+0.5) { conn.send({type: 'correction', head: p.pose.h}); return; }
+      if (t-p.lastInput < 40) return;
+      // Mão longe demais da cabeça: em vez de DESCARTAR a pose (o que congelava o jogador pros outros e
+      // depois causava o "puxão" do anti-TP), só encurta a mão até o alcance máximo.
+      for (const key of ['l', 'r']) {
+        const d = distance(pose.h, pose[key]);
+        if (d > 1.9) pose[key] = pose[key].map((v, i) => pose.h[i] + (v - pose.h[i]) * 1.9 / d);
+      }
+      // (anti-TP removido: o servidor aceita qualquer posição, sem mandar 'correction')
       p.pose = Object.fromEntries(['h','q','l','r','lq','rq'].map(key => [key, pose[key].map(v => Math.round(v*1000)/1000)]));
       p.pose.f = [0,1].map(i => [0,1,2].map(j => Math.max(0, Math.min(1, Number(pose.f?.[i]?.[j]) || 0))));
       p.lastInput = t; p.dirty = true;
@@ -157,6 +183,21 @@ export const room = {
   },
   onTick() {
     const t = now();
+    for (const [key, g] of ghosts) {
+      const list = members(key);
+      if (!list.length) { ghosts.delete(key); continue; }
+      const pointAt = g.start + g.pace + g.walk, endAt = pointAt + g.point;
+      if (!g.victim && t >= pointAt) {          // chegou na placa: escolhe quem vai ser apontado
+        g.victim = list[Math.floor(Math.random() * list.length)].id;
+        sendMatch(key, {type: 'ghost', event: 'point', victim: g.victim, t});
+      }
+      if (g.victim && t >= endAt) {             // acabou a música: kika a vítima da sala
+        ghosts.delete(key);
+        sendMatch(key, {type: 'ghost', event: 'end', t});
+        const target = players.get(g.victim);
+        if (target && target.match === key) { connections.get(target.id)?.send({type: 'moderation', action: 'kick', by: g.name}); leave(target); }
+      }
+    }
     for (const [key, m] of matches) {
       const list = members(key);
       if (list[0]?.mode !== 'casual') {
