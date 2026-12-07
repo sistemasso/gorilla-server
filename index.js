@@ -56,10 +56,12 @@ class Peer {
     socket.on('error', () => this.end());
   }
   end() { if (this.closed) return; this.closed = true; this.onClose(); }
-  send(str) {
+  send(str) { this.raw(0x1, Buffer.from(str)); }
+  sendBin(buf) { this.raw(0x2, buf); }
+  raw(op, buf) {
     if (this.closed || this.socket.destroyed) return;
     if (this.socket.writableLength > 1 << 20) { this.socket.destroy(); return; } // cliente lento demais
-    this.socket.write(frame(0x1, Buffer.from(str)));
+    this.socket.write(frame(op, buf));
   }
   close(code = 1000) { if (this.closed) return; const b = Buffer.alloc(2); b.writeUInt16BE(code); this.socket.end(frame(0x8, b)); }
   data(chunk) {
@@ -92,6 +94,19 @@ class Peer {
 const roomApi = { censor: s => String(s).replace(/[^\x20-\x7E]/g, '') };
 const perIp = new Map();
 let total = 0;
+// Medidor de banda de saída (só o que o servidor manda via WebSocket; o Render conta um pouco a mais por causa de TLS/TCP)
+const stats = { since: Date.now(), out: 0, byType: {} };
+const mb = n => Math.round(n / 1048576 * 100) / 100;
+function statsJson() {
+  const hours = (Date.now() - stats.since) / 3600000 || 1e-9;
+  return {
+    conexoes: total, horas_medidas: Math.round(hours * 100) / 100,
+    saida_MB: mb(stats.out), MB_por_hora: mb(stats.out / hours), previsao_GB_por_dia: Math.round(stats.out / hours * 24 / 1073741824 * 100) / 100,
+    por_tipo_MB: Object.fromEntries(Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, mb(v)])),
+  };
+}
+setInterval(() => console.log('[banda]', JSON.stringify(statsJson())), 10 * 60_000);
+const hdr = n => 2 + (n < 126 ? 0 : n < 65536 ? 2 : 8);
 const ipOf = req => (TRUST_PROXY && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '?';
 const safeEq = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
@@ -100,6 +115,10 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'OPTIONS') { res.writeHead(204, cors).end(); return; }
     const url = new URL(req.url, 'http://x');
+    if (url.pathname === '/stats') {
+      if (ADMIN_TOKEN && !safeEq(url.searchParams.get('token') || '', ADMIN_TOKEN)) { res.writeHead(403, cors).end(); return; }
+      res.writeHead(200, { ...cors, 'content-type': 'application/json' }).end(JSON.stringify(statsJson(), null, 2)); return;
+    }
     if (url.pathname === '/' || url.pathname === '/health') { res.writeHead(200, { ...cors, 'content-type': 'text/plain' }).end('gorilla server ok'); return; }
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
@@ -124,7 +143,15 @@ server.on('upgrade', (req, socket) => {
   socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n' +
     'Sec-WebSocket-Accept: ' + crypto.createHash('sha1').update(key + GUID).digest('base64') + '\r\n\r\n');
   total++; perIp.set(ip, (perIp.get(ip) || 0) + 1);
-  const conn = { id: crypto.randomBytes(6).toString('hex'), username, send: obj => peer.send(JSON.stringify(obj)) };
+  const conn = { id: crypto.randomBytes(6).toString('hex'), username, send: obj => {
+    const s = JSON.stringify(obj), n = Buffer.byteLength(s), type = obj?.type || '?';
+    stats.out += n + hdr(n); stats.byType[type] = (stats.byType[type] || 0) + n + hdr(n);
+    peer.send(s);
+  },
+  sendBin: buf => {
+    stats.out += buf.length + hdr(buf.length); stats.byType['snapshot-bin'] = (stats.byType['snapshot-bin'] || 0) + buf.length + hdr(buf.length);
+    peer.sendBin(buf);
+  } };
   const peer = new Peer(socket,
     text => { try { room.onMessage(conn, text, roomApi); } catch (e) { console.error('msg', e); } },
     () => { total--; perIp.set(ip, (perIp.get(ip) || 1) - 1); try { room.onClose(conn); } catch (e) { console.error('close', e); } });

@@ -1,4 +1,4 @@
-const CATALOG = [{"id":"LBAAA.","name":"TREE PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAB.","name":"BOWTIE","slot":"badge","cost":500,"parts":[]},{"id":"LBAAC.","name":"BASIC SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAD.","name":"ADMINISTRATOR BADGE","slot":"badge","cost":null,"parts":[]},{"id":"LBAAF.","name":"CRYSTALS PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAG.","name":"CANYON PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAH.","name":"CITY PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAI.","name":"GORILLA PIN","slot":"badge","cost":2000,"parts":[]},{"id":"LBAAJ.","name":"NECK SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LFAAA.","name":"BIG EYEBROWS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAB.","name":"NOSE RING","slot":"face","cost":1000,"parts":[]},{"id":"LFAAC.","name":"BASIC EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAD.","name":"TRIPLE EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAE.","name":"EYEBROW STUD","slot":"face","cost":1000,"parts":[]},{"id":"LFAAF.","name":"TRIANGLE SUNGLASSES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAG.","name":"SKULL MASK","slot":"face","cost":2200,"parts":[]},{"id":"LFAAH.","name":"RIGHT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAI.","name":"LEFT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAJ.","name":"DOUBLE EYEPATCH","slot":"face","cost":1000,"parts":[]},{"id":"LFAAK.","name":"GOGGLES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAL.","name":"SURGICAL MASK","slot":"face","cost":500,"parts":[]},{"id":"LFAAM.","name":"TORTOISESHELL SUNGLASSES","slot":"face","cost":1000,"parts":[]},{"id":"LFAAN.","name":"AVIATORS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAO.","name":"ROUND SUNGLASSES","slot":"face","cost":1500,"parts":[]},{"id":"LHAAA.","name":"BANANA HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAB.","name":"CAT EARS","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAC.","name":"PARTY HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAD.","name":"USHANKA","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAE.","name":"SWEATBAND","slot":"hat","cost":500,"parts":[]},{"id":"LHAAF.","name":"BASEBALL CAP","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAH.","name":"FOREHEAD MIRROR","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAI.","name":"PINEAPPLE HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAJ.","name":"WITCH HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAK.","name":"COCONUT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAL.","name":"SUNHAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAM.","name":"CLOCHE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAN.","name":"COWBOY HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAO.","name":"FEZ","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAP.","name":"TOP HAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAQ.","name":"BASIC BEANIE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAR.","name":"WHITE FEDORA","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAS.","name":"FLOWER CROWN","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAG.","name":"GOLDEN HEAD","slot":"hat","cost":500000,"parts":[]},{"id":"LBAAE.","name":"EARLY ACCESS","slot":"badge","cost":null,"parts":[]},{"id":"LBAAK.","name":"MOD STICK","slot":"badge","cost":null,"parts":[]},{"id":"LHAAT.","name":"PAPERBAG HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAU.","name":"PUMPKIN HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAV.","name":"CLOWN WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAW.","name":"VAMPIRE WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAX.","name":"WEREWOLF EARS","slot":"hat","cost":null,"parts":[]},{"id":"LHAAY.","name":"STAR PRINCESS TIARA","slot":"hat","cost":null,"parts":[]},{"id":"LHAAZ.","name":"PIRATE BANDANA","slot":"hat","cost":1500,"parts":[]},{"id":"LFAAP.","name":"WITCH NOSE","slot":"face","cost":1000,"parts":[]},{"id":"LFAAQ.","name":"MUMMY WRAP","slot":"face","cost":1500,"parts":[]},{"id":"LFAAR.","name":"CLOWN NOSE","slot":"face","cost":null,"parts":[]},{"id":"LFAAS.","name":"VAMPIRE FANGS","slot":"face","cost":null,"parts":[]},{"id":"LFAAT.","name":"WEREWOLF FACE","slot":"face","cost":null,"parts":[]},{"id":"LFAAU.","name":"STAR PRINCESS GLASSES","slot":"face","cost":null,"parts":[]},{"id":"LBAAL.","name":"CLOWN FRILL","slot":"badge","cost":null,"parts":[]},{"id":"LBAAM.","name":"VAMPIRE COLLAR","slot":"badge","cost":null,"parts":[]},{"id":"LBAAN.","name":"WEREWOLF CLAWS","slot":"badge","cost":null,"parts":[]},{"id":"LBAAO.","name":"STAR PRINCESS WAND","slot":"badge","cost":null,"parts":[]},{"id":"LSAAA.","name":"CLOWN SET","slot":"set","cost":4500,"parts":["CLOWN WIG","CLOWN NOSE","CLOWN FRILL"]},{"id":"LSAAB.","name":"VAMPIRE SET","slot":"set","cost":4500,"parts":["VAMPIRE WIG","VAMPIRE FANGS","VAMPIRE COLLAR"]},{"id":"LSAAC.","name":"WEREWOLF SET","slot":"set","cost":4500,"parts":["WEREWOLF EARS","WEREWOLF FACE","WEREWOLF CLAWS"]},{"id":"LSAAD.","name":"STAR PRINCESS SET","slot":"set","cost":4500,"parts":["STAR PRINCESS TIARA","STAR PRINCESS GLASSES","STAR PRINCESS WAND"]}];
+const CATALOG = [{"id":"LBAAA.","name":"TREE PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAB.","name":"BOWTIE","slot":"badge","cost":500,"parts":[]},{"id":"LBAAC.","name":"BASIC SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAD.","name":"ADMINISTRATOR BADGE","slot":"badge","cost":null,"parts":[]},{"id":"LBAAF.","name":"CRYSTALS PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAG.","name":"CANYON PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAH.","name":"CITY PIN","slot":"badge","cost":1000,"parts":[]},{"id":"LBAAI.","name":"GORILLA PIN","slot":"badge","cost":2000,"parts":[]},{"id":"LBAAJ.","name":"NECK SCARF","slot":"badge","cost":1000,"parts":[]},{"id":"LFAAA.","name":"BIG EYEBROWS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAB.","name":"NOSE RING","slot":"face","cost":1000,"parts":[]},{"id":"LFAAC.","name":"BASIC EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAD.","name":"TRIPLE EARRINGS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAE.","name":"EYEBROW STUD","slot":"face","cost":1000,"parts":[]},{"id":"LFAAF.","name":"TRIANGLE SUNGLASSES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAG.","name":"SKULL MASK","slot":"face","cost":2200,"parts":[]},{"id":"LFAAH.","name":"RIGHT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAI.","name":"LEFT EYEPATCH","slot":"face","cost":500,"parts":[]},{"id":"LFAAJ.","name":"DOUBLE EYEPATCH","slot":"face","cost":1000,"parts":[]},{"id":"LFAAK.","name":"GOGGLES","slot":"face","cost":2000,"parts":[]},{"id":"LFAAL.","name":"SURGICAL MASK","slot":"face","cost":500,"parts":[]},{"id":"LFAAM.","name":"TORTOISESHELL SUNGLASSES","slot":"face","cost":1000,"parts":[]},{"id":"LFAAN.","name":"AVIATORS","slot":"face","cost":1000,"parts":[]},{"id":"LFAAO.","name":"ROUND SUNGLASSES","slot":"face","cost":1500,"parts":[]},{"id":"LHAAA.","name":"BANANA HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAB.","name":"CAT EARS","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAC.","name":"PARTY HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAD.","name":"USHANKA","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAE.","name":"SWEATBAND","slot":"hat","cost":500,"parts":[]},{"id":"LHAAF.","name":"BASEBALL CAP","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAH.","name":"FOREHEAD MIRROR","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAI.","name":"PINEAPPLE HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAJ.","name":"WITCH HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAK.","name":"COCONUT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAL.","name":"SUNHAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAM.","name":"CLOCHE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAN.","name":"COWBOY HAT","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAO.","name":"FEZ","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAP.","name":"TOP HAT","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAQ.","name":"BASIC BEANIE","slot":"hat","cost":1000,"parts":[]},{"id":"LHAAR.","name":"WHITE FEDORA","slot":"hat","cost":1500,"parts":[]},{"id":"LHAAS.","name":"FLOWER CROWN","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAG.","name":"GOLDEN HEAD","slot":"hat","cost":500000,"parts":[]},{"id":"LBAAE.","name":"EARLY ACCESS","slot":"badge","cost":5000,"parts":["TORTOISESHELL SUNGLASSES","COWBOY HAT","FEZ","SUNHAT","CLOCHE","BANANA HAT","AVIATORS","COCONUT","TOP HAT"]},{"id":"LBAAK.","name":"MOD STICK","slot":"badge","cost":null,"parts":[]},{"id":"LHAAT.","name":"PAPERBAG HAT","slot":"hat","cost":500,"parts":[]},{"id":"LHAAU.","name":"PUMPKIN HAT","slot":"hat","cost":2000,"parts":[]},{"id":"LHAAV.","name":"CLOWN WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAW.","name":"VAMPIRE WIG","slot":"hat","cost":null,"parts":[]},{"id":"LHAAX.","name":"WEREWOLF EARS","slot":"hat","cost":null,"parts":[]},{"id":"LHAAY.","name":"STAR PRINCESS TIARA","slot":"hat","cost":null,"parts":[]},{"id":"LHAAZ.","name":"PIRATE BANDANA","slot":"hat","cost":1500,"parts":[]},{"id":"LFAAP.","name":"WITCH NOSE","slot":"face","cost":1000,"parts":[]},{"id":"LFAAQ.","name":"MUMMY WRAP","slot":"face","cost":1500,"parts":[]},{"id":"LFAAR.","name":"CLOWN NOSE","slot":"face","cost":null,"parts":[]},{"id":"LFAAS.","name":"VAMPIRE FANGS","slot":"face","cost":null,"parts":[]},{"id":"LFAAT.","name":"WEREWOLF FACE","slot":"face","cost":null,"parts":[]},{"id":"LFAAU.","name":"STAR PRINCESS GLASSES","slot":"face","cost":null,"parts":[]},{"id":"LBAAL.","name":"CLOWN FRILL","slot":"badge","cost":null,"parts":[]},{"id":"LBAAM.","name":"VAMPIRE COLLAR","slot":"badge","cost":null,"parts":[]},{"id":"LBAAN.","name":"WEREWOLF CLAWS","slot":"badge","cost":null,"parts":[]},{"id":"LBAAO.","name":"STAR PRINCESS WAND","slot":"badge","cost":null,"parts":[]},{"id":"LSAAA.","name":"CLOWN SET","slot":"set","cost":4500,"parts":["CLOWN WIG","CLOWN NOSE","CLOWN FRILL"]},{"id":"LSAAB.","name":"VAMPIRE SET","slot":"set","cost":4500,"parts":["VAMPIRE WIG","VAMPIRE FANGS","VAMPIRE COLLAR"]},{"id":"LSAAC.","name":"WEREWOLF SET","slot":"set","cost":4500,"parts":["WEREWOLF EARS","WEREWOLF FACE","WEREWOLF CLAWS"]},{"id":"LSAAD.","name":"STAR PRINCESS SET","slot":"set","cost":4500,"parts":["STAR PRINCESS TIARA","STAR PRINCESS GLASSES","STAR PRINCESS WAND"]}];
 const catalogById = new Map(CATALOG.map(item=>[item.id,item]));
 export const schema = `
 CREATE TABLE IF NOT EXISTS accounts (user_id TEXT PRIMARY KEY, balance INTEGER NOT NULL DEFAULT 5000 CHECK(balance >= 0));
@@ -28,6 +28,36 @@ const controllers = new Map();
 const controllerByHost = new Map();
 const bannedUsers = new Set();
 const now = () => Date.now();
+// ---- Economia de banda (tudo ajustável por variável de ambiente) ----
+const SNAP_EVERY = Math.max(1, Number(process.env.SNAP_EVERY || 2));   // snapshot a cada N ticks de 50ms (2 = 10/s; antes era 20/s)
+const FAR_DIST   = Number(process.env.FAR_DIST || 40);                 // acima disso o jogador é "longe"
+const FAR_EVERY  = Math.max(1, Number(process.env.FAR_EVERY || 2));    // longe = atualiza 1 a cada N snapshots (2 = 5/s)
+const ECHO_SELF  = process.env.ECHO_SELF === '1';                      // 1 = volta a mandar a própria pose pro dono (o cliente ignora, então fica 0)
+const POS_Q = 100, FINGER_Q = 100;                                     // posições em 1 cm, dedos em 0.01
+let tickN = 0;
+
+/* ---------- Pose binária (cliente novo manda bin:1 no join; cliente velho continua recebendo JSON) ----------
+   Mensagem: [0x01][t: float64][n: uint8] + n × entrada
+   Entrada (48 bytes): id(6 bytes) · h(3×float32) · l-h(3×int16, 1/10000) · r-h(3×int16) · q,lq,rq (3× uint32 "smallest three") · dedos(6×uint8, /255) */
+const HEX12 = /^[0-9a-f]{12}$/;
+const S3 = 0.7071067811865476;
+function packQuat(q) {                        // quaternion unitário -> uint32 (2 bits: índice do maior, 3×10 bits: os outros)
+  let [x, y, z, w] = q; const len = Math.hypot(x, y, z, w) || 1; const a = [x/len, y/len, z/len, w/len];
+  let big = 0; for (let i = 1; i < 4; i++) if (Math.abs(a[i]) > Math.abs(a[big])) big = i;
+  const sign = a[big] < 0 ? -1 : 1; let out = big;
+  for (let i = 0; i < 4; i++) if (i !== big) { const v = Math.max(-S3, Math.min(S3, a[i]*sign)); out = ((out << 10) | Math.round((v/S3*0.5+0.5)*1023)) >>> 0; }
+  return out >>> 0;
+}
+function encodePose(p) {                      // -> Buffer de 48 bytes (cacheado por seq)
+  if (p.binSeq === p.seq && p.bin) return p.bin;
+  const b = Buffer.alloc(48), po = p.pose; let o = 0;
+  Buffer.from(p.id, 'hex').copy(b, 0); o = 6;
+  for (const v of po.h) { b.writeFloatLE(v, o); o += 4; }
+  for (const k of ['l', 'r']) for (let i = 0; i < 3; i++) { b.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round((po[k][i]-po.h[i])*10000))), o); o += 2; }
+  for (const k of ['q', 'lq', 'rq']) { b.writeUInt32LE(packQuat(po[k]), o); o += 4; }
+  for (const i of [0, 1]) for (const j of [0, 1, 2]) b[o++] = Math.round(po.f[i][j]*255);
+  p.bin = b; p.binSeq = p.seq; return b;
+}
 // ---- Fantasmas do Gorilla Tag: entre numa sala com o código DAISY09 / PBBV e há uma chance de o fantasma aparecer ----
 const GHOST_CODES = {DAISY09: 'daisy', DAISYDAISY: 'daisy', PBBV: 'pbbv'};
 const GHOST_CFG = {                       // pace = fica andando de lá pra cá (ms), walk = anda até a placa (ms), point = aponta pro nome antes de kikar (ms)
@@ -83,6 +113,7 @@ function leave(p) {
   const key = p.match;
   if (!key) return;
   p.match = null;
+  for (const r of members(key)) r.sent.delete(p.id);
   sendMatch(key, {type: 'left', id: p.id});
   updateGame(key);
 }
@@ -92,7 +123,7 @@ function join(p, area, mode, code) {
   let index = 0;
   while (members(base + ':' + index).length >= 10) index++;
   p.match = base + ':' + index; p.area = area; p.mode = mode;
-  p.pose = null; p.material = 0;
+  p.pose = null; p.material = 0; p.poseKey = ''; p.sent = new Map();
   connections.get(p.id)?.send({type: 'welcome', id: p.id, match: p.match, area: p.area, mode: p.mode, players: members(p.match).filter(x => x.id !== p.id).map(pack), t: now()});
   sendMatch(p.match, {type: 'join', player: pack(p)}, p.id);
   updateGame(p.match);
@@ -103,7 +134,7 @@ export const room = {
   tickMs: 50,
   onConnect(conn) {
     connections.set(conn.id, conn);
-    const p = {id: conn.id, username: conn.username, name: conn.username || 'GORILLA', area: 'forest', mode: 'tag', queue: 'DEFAULT', color: [0,0,0], material: 0, pose: null, lastInput: 0, dirty: true};
+    const p = {id: conn.id, username: conn.username, name: conn.username || 'GORILLA', area: 'forest', mode: 'tag', queue: 'DEFAULT', color: [0,0,0], material: 0, pose: null, lastInput: 0, seq: 0, poseKey: '', sent: new Map(), bin: null, binSeq: -1, wantsBin: false};
     players.set(conn.id, p);
     conn.send({type: 'connected', id: conn.id});
   },
@@ -151,6 +182,7 @@ export const room = {
       const code = String(input.code || '').toUpperCase();
       if (code && !/^[A-Z0-9]{1,12}$/.test(code)) return;
       p.queue = ['DEFAULT','COMPETITIVE','CASUAL'].includes(input.queue) ? input.queue : 'DEFAULT';
+      p.wantsBin = input.bin === 1 && HEX12.test(p.id);
       p.lastJoin = now(); p.pose = null; p.lastInput = 0; p.lastCorrection = 0; join(p, area, mode, code);
     } else if (input.type === 'moderate' && p.username?.toLowerCase() === 'coolbean' && ['kick','ban'].includes(input.action)) {
       const target=players.get(String(input.target));
@@ -180,9 +212,12 @@ export const room = {
         if (d > 1.9) pose[key] = pose[key].map((v, i) => pose.h[i] + (v - pose.h[i]) * 1.9 / d);
       }
       // (anti-TP removido: o servidor aceita qualquer posição, sem mandar 'correction')
-      p.pose = Object.fromEntries(['h','q','l','r','lq','rq'].map(key => [key, pose[key].map(v => Math.round(v*1000)/1000)]));
-      p.pose.f = [0,1].map(i => [0,1,2].map(j => Math.max(0, Math.min(1, Number(pose.f?.[i]?.[j]) || 0))));
-      p.lastInput = t; p.dirty = true;
+      const pq = v => Math.round(v*POS_Q)/POS_Q, qq = v => Math.round(v*1000)/1000;
+      const np = {h: pose.h.map(pq), q: pose.q.map(qq), l: pose.l.map(pq), r: pose.r.map(pq), lq: pose.lq.map(qq), rq: pose.rq.map(qq)};
+      np.f = [0,1].map(i => [0,1,2].map(j => Math.round(Math.max(0, Math.min(1, Number(pose.f?.[i]?.[j]) || 0))*FINGER_Q)/FINGER_Q));
+      p.lastInput = t;
+      const sig = JSON.stringify(np);
+      if (sig !== p.poseKey) { p.poseKey = sig; p.pose = np; p.seq++; }   // pose idêntica = nada novo pra mandar
     } else if (input.type === 'signal' && p.match) {
       const target = players.get(String(input.to));
       if (!target || target.match !== p.match || JSON.stringify(input.signal).length > 16000) return;
@@ -191,6 +226,9 @@ export const room = {
   },
   onTick() {
     const t = now();
+    tickN++;
+    const sendSnap = tickN % SNAP_EVERY === 0;
+    const farRound = Math.floor(tickN / SNAP_EVERY) % FAR_EVERY === 0;
     for (const key of matches.keys()) {                       // sorteio aleatório de quando o fantasma aparece
       if (ghosts.has(key) || (isPrivate(key) && !GHOST_CODES[key.split(':')[1]])) continue;
       const at = ghostNext.get(key);
@@ -237,10 +275,22 @@ export const room = {
           if (changed) updateGame(key);
         }
       }
-      const changed = list.filter(p => p.dirty && p.pose);
-      if (changed.length) {
-        sendMatch(key, {type: 'snapshot', t, players: changed.map(p => ({id: p.id, pose: p.pose}))});
-        changed.forEach(p => p.dirty = false);
+      if (sendSnap) {
+        // um snapshot por destinatário: só poses novas, sem eco da própria pose, jogadores longe com menos frequência
+        for (const r of list) {
+          const out = [];
+          for (const p of list) {
+            if (!p.pose || (p === r && !ECHO_SELF) || r.sent.get(p.id) === p.seq) continue;
+            if (p !== r && !farRound && r.pose && distance(r.pose.h, p.pose.h) > FAR_DIST) continue;
+            out.push(p); r.sent.set(p.id, p.seq);
+          }
+          if (!out.length) continue;
+          const c = connections.get(r.id);
+          if (r.wantsBin && c?.sendBin && out.every(p => HEX12.test(p.id))) {
+            const head = Buffer.alloc(10); head[0] = 1; head.writeDoubleLE(t, 1); head[9] = Math.min(255, out.length);
+            c.sendBin(Buffer.concat([head, ...out.slice(0, 255).map(encodePose)]));
+          } else c?.send({type: 'snapshot', t, players: out.map(p => ({id: p.id, pose: p.pose}))});
+        }
       }
     }
   },
