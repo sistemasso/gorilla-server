@@ -59,30 +59,66 @@ function encodePose(p) {                      // -> Buffer de 48 bytes (cacheado
   p.bin = b; p.binSeq = p.seq; return b;
 }
 // ---- Fantasmas do Gorilla Tag: entre numa sala com o código DAISY09 / PBBV e há uma chance de o fantasma aparecer ----
-const GHOST_CODES = {DAISY09: 'daisy', DAISYDAISY: 'daisy', PBBV: 'pbbv'};
+// Códigos famosos de ghost do Gorilla Tag. Os que têm um ghost "dono" chamam sempre ele; os outros (GHOST_ANY_CODES) sorteiam um ghost diferente a cada vez.
+const GHOST_CODES = {
+  DAISY: 'daisy', DAISY09: 'daisy', DAISY666: 'daisy', DAISYDAISY: 'daisy', DAISYMONKE: 'daisy',
+  PBBV: 'pbbv',
+  STATUE: 'statue',
+  J3VU: 'j3vu', AI: 'j3vu',
+  ECHO: 'echo',
+  TIPTOE: 'tiptoe',
+  '3NDISH3R3': 'endishere', ENDISHERE: 'endishere', ENDISNEAR: 'endishere', MIRROR: 'endishere'
+};
+const GHOST_ANY_CODES = new Set(['555999', 'ANAR', 'BANJO', 'BANSH33', 'BEING', 'BEHINDYOU', 'CHIPPD', 'CRY', 'CYAN', 'DARK', 'DEAD', 'E9', 'ERROR727', 'FLAGHAT',
+  'FUN', 'GHOST', 'GH0ST', 'GLITCH666', 'HAPPYMONKE', 'HELP', 'H3LP', 'HELPAZIL', 'HELPME', 'HIDE', 'HUNT', 'LIME', 'LOST', 'N3V3RENDING', 'NIGHT', 'PAUL', 'PRESENT',
+  'RUN', 'RUNRABBIT', 'SCREAM', 'SHADE', 'SHADOW', 'SPIDER', 'SREN', 'SREN16', 'SREN17', 'SREN18', 'TEAR', 'TEARLINER', 'TR33', 'TREE', 'TRUST426', 'WAIL', 'WARNINGBOT']);
+const GHOST_RANDOM_KINDS = ['daisy', 'pbbv', 'statue', 'j3vu', 'echo', 'tiptoe'];   // o ENDISHERE só vem pelos códigos dele (e salas públicas)
+const ghostCode = key => String(key.split(':')[1] || '').toUpperCase();
+const GHOST_PARTY_CODE = 'GHOSTPARTY', GHOST_PARTY_CHANCE = .6;   // GHOSTPARTY: tenta chamar TODOS os ghosts juntos; cada um tem essa chance de vir (não é garantido)
+const isGhostCode = key => !!GHOST_CODES[ghostCode(key)] || GHOST_ANY_CODES.has(ghostCode(key)) || ghostCode(key) === GHOST_PARTY_CODE;
 const GHOST_CFG = {                       // pace = fica andando de lá pra cá (ms), walk = anda até a placa (ms), point = aponta pro nome antes de kikar (ms)
   daisy: {name: 'DAISY09', pace: 0, walk: 30000, point: 8000},     // 30s + 8s = 38s, o tamanho da música
-  pbbv:  {name: 'PBBV', pace: 12000, walk: 20000, point: 8000}
+  pbbv:  {name: 'PBBV', pace: 12000, walk: 20000, point: 8000},
+  statue: {name: 'STATUE', pace: 0, walk: 30000, point: 8000},
+  j3vu:   {name: 'J3VU',   pace: 0, walk: 30000, point: 8000},
+  echo:   {name: 'ECHO',   pace: 0, walk: 30000, point: 8000},
+  tiptoe: {name: 'TIPTOE', pace: 0, walk: 30000, point: 8000},
+  endishere: {name: 'ENDISHERE', pace: 0, walk: 0, point: 0, stay: 0}   // fica parado no espelho da city e depois some (sem vítima, sem kick); `stay` é sorteado no spawn
 };
+const GHOST_KINDS = Object.keys(GHOST_CFG);
 // Sorteio: nada de tempo fixo. Cada sala espera um tempo aleatório (min–max, em ms) e aí rola a chance de o fantasma aparecer.
 // Se não aparecer (ou depois que ele sai da sala), sorteia a próxima espera e tenta de novo, pra sempre.
 const GHOST_ROOM_RAND = {min: 8000, max: 90000, chance: 0.8};        // salas com o código DAISY09 / PBBV
 const GHOST_PUBLIC_RAND = {min: 120000, max: 420000, chance: 0.1};   // salas públicas: bem raro (a cada 2–7 min, 10% de chance)
 const GHOST_APPEAR_DELAY = {min: 2000, max: 10000};                  // do "sorteado" até ele nascer de fato
+const GHOST_STAY = {min: 60000, max: 180000};                       // ENDISHERE: quanto tempo fica no espelho antes de sumir
 const GHOST_PBBV_PACE = {min: 6000, max: 20000};                     // quanto tempo o PBBV fica andando de lá pra cá antes de ir pra placa
 const rand = (lo, hi) => lo + Math.random() * (hi - lo);
 const ghosts = new Map();
 const ghostNext = new Map();              // sala -> quando rola o próximo sorteio                 // sala -> fantasma ativo
-const ghostMessage = g => ({type: 'ghost', event: 'spawn', kind: g.kind, seed: g.seed, start: g.start, pace: g.pace, walk: g.walk, point: g.point, victim: g.victim, t: now()});
+const ghostMessage = g => ({type: 'ghost', event: 'spawn', kind: g.kind, seed: g.seed, start: g.start, pace: g.pace, walk: g.walk, point: g.point, stay: g.stay || 0, victim: g.victim, t: now()});
 const isPrivate = key => key.startsWith('private:');
 const ghostRand = key => isPrivate(key) ? GHOST_ROOM_RAND : GHOST_PUBLIC_RAND;
-const ghostKindFor = key => isPrivate(key) ? GHOST_CODES[key.split(':')[1]] : (Math.random() < .5 ? 'daisy' : 'pbbv');
+const ghostKindFor = key => isPrivate(key) ? (GHOST_CODES[ghostCode(key)] || GHOST_RANDOM_KINDS[Math.floor(Math.random() * GHOST_RANDOM_KINDS.length)]) : GHOST_KINDS[Math.floor(Math.random() * GHOST_KINDS.length)];
 const scheduleGhost = key => ghostNext.set(key, now() + rand(ghostRand(key).min, ghostRand(key).max));
 function spawnGhost(key, kind) {
   const g = {kind, seed: Math.floor(Math.random() * 1e6), start: now() + rand(GHOST_APPEAR_DELAY.min, GHOST_APPEAR_DELAY.max), victim: null, ...GHOST_CFG[kind]};
+  if (kind === 'endishere') g.stay = Math.round(rand(GHOST_STAY.min, GHOST_STAY.max));
   if (kind === 'pbbv') g.pace = Math.round(rand(GHOST_PBBV_PACE.min, GHOST_PBBV_PACE.max));
-  ghosts.set(key, g);
+  if (!ghosts.has(key)) ghosts.set(key, new Map());
+  ghosts.get(key).set(kind, g);                  // sala -> (kind -> ghost): pode ter vários ao mesmo tempo
   sendMatch(key, ghostMessage(g));
+}
+function spawnGhostParty(key) {                  // sorteia quais dos ghosts aparecem (cada um com sua chance)
+  let n = 0;
+  for (const kind of GHOST_KINDS) if (Math.random() < GHOST_PARTY_CHANCE) {spawnGhost(key, kind); n++;}
+  if (!n) scheduleGhost(key);                    // ninguém veio dessa vez: sorteia a próxima espera
+}
+function ghostDone(key, kind) {                  // um ghost saiu; quando o último sai, sorteia a próxima espera
+  const m = ghosts.get(key);
+  if (!m) return;
+  m.delete(kind);
+  if (!m.size) {ghosts.delete(key); scheduleGhost(key);}
 }
 const distance = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
 const validVector = (v, size, bound) => Array.isArray(v) && v.length === size && v.every(x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= bound);
@@ -127,8 +163,7 @@ function join(p, area, mode, code) {
   connections.get(p.id)?.send({type: 'welcome', id: p.id, match: p.match, area: p.area, mode: p.mode, players: members(p.match).filter(x => x.id !== p.id).map(pack), t: now()});
   sendMatch(p.match, {type: 'join', player: pack(p)}, p.id);
   updateGame(p.match);
-  const old = ghosts.get(p.match);
-  if (old) connections.get(p.id)?.send(ghostMessage(old));      // quem entra depois já recebe o fantasma no ponto certo
+  for (const old of ghosts.get(p.match)?.values() || []) connections.get(p.id)?.send(ghostMessage(old));      // quem entra depois já recebe o fantasma no ponto certo
 }
 export const room = {
   tickMs: 50,
@@ -230,27 +265,33 @@ export const room = {
     const sendSnap = tickN % SNAP_EVERY === 0;
     const farRound = Math.floor(tickN / SNAP_EVERY) % FAR_EVERY === 0;
     for (const key of matches.keys()) {                       // sorteio aleatório de quando o fantasma aparece
-      if (ghosts.has(key) || (isPrivate(key) && !GHOST_CODES[key.split(':')[1]])) continue;
+      if (ghosts.has(key) || (isPrivate(key) && !isGhostCode(key))) continue;
       const at = ghostNext.get(key);
       if (at === undefined) scheduleGhost(key);
       else if (t >= at) {
-        if (Math.random() < ghostRand(key).chance && members(key).length) spawnGhost(key, ghostKindFor(key));
+        if (Math.random() < ghostRand(key).chance && members(key).length) (ghostCode(key) === GHOST_PARTY_CODE ? spawnGhostParty(key) : spawnGhost(key, ghostKindFor(key)));
         else scheduleGhost(key);
       }
     }
-    for (const [key, g] of ghosts) {
+    for (const [key, m] of ghosts) {
       const list = members(key);
       if (!list.length) { ghosts.delete(key); continue; }
+      for (const g of [...m.values()]) {
+      if (g.stay) {                              // ENDISHERE: só fica parado e depois sai da sala, sem apontar nem kikar ninguém
+        if (t >= g.start + g.stay) {ghostDone(key, g.kind); sendMatch(key, {type: 'ghost', event: 'end', kind: g.kind, t});}
+        continue;
+      }
       const pointAt = g.start + g.pace + g.walk, endAt = pointAt + g.point;
       if (!g.victim && t >= pointAt) {          // chegou na placa: escolhe quem vai ser apontado
         g.victim = list[Math.floor(Math.random() * list.length)].id;
-        sendMatch(key, {type: 'ghost', event: 'point', victim: g.victim, t});
+        sendMatch(key, {type: 'ghost', event: 'point', kind: g.kind, victim: g.victim, t});
       }
       if (g.victim && t >= endAt) {             // acabou a música: kika a vítima da sala
-        ghosts.delete(key); scheduleGhost(key);               // ele sai da sala e pode voltar depois, em tempo aleatório
-        sendMatch(key, {type: 'ghost', event: 'end', t});
+        ghostDone(key, g.kind);                               // ele sai da sala e pode voltar depois, em tempo aleatório
+        sendMatch(key, {type: 'ghost', event: 'end', kind: g.kind, t});
         const target = players.get(g.victim);
         if (target && target.match === key) { connections.get(target.id)?.send({type: 'moderation', action: 'kick', by: g.name}); leave(target); }
+      }
       }
     }
     for (const [key, m] of matches) {
