@@ -67,10 +67,11 @@ const GHOST_CODES = {
   J3VU: 'j3vu', AI: 'j3vu',
   ECHO: 'echo',
   TIPTOE: 'tiptoe',
-  '3NDISH3R3': 'endishere', ENDISHERE: 'endishere', ENDISNEAR: 'endishere', MIRROR: 'endishere'
+  '3NDISH3R3': 'endishere', ENDISHERE: 'endishere', ENDISNEAR: 'endishere', MIRROR: 'endishere',
+  HAPPYMONKEY: 'happymonkey', HAPPYMONKE: 'happymonkey'   // HAPPYMONKEY: só vem por estes códigos (nunca em sala pública, nem GHOSTPARTY, nem sorteio de outros códigos)
 };
 const GHOST_ANY_CODES = new Set(['555999', 'ANAR', 'BANJO', 'BANSH33', 'BEING', 'BEHINDYOU', 'CHIPPD', 'CRY', 'CYAN', 'DARK', 'DEAD', 'E9', 'ERROR727', 'FLAGHAT',
-  'FUN', 'GHOST', 'GH0ST', 'GLITCH666', 'HAPPYMONKE', 'HELP', 'H3LP', 'HELPAZIL', 'HELPME', 'HIDE', 'HUNT', 'LIME', 'LOST', 'N3V3RENDING', 'NIGHT', 'PAUL', 'PRESENT',
+  'FUN', 'GHOST', 'GH0ST', 'GLITCH666', 'HELP', 'H3LP', 'HELPAZIL', 'HELPME', 'HIDE', 'HUNT', 'LIME', 'LOST', 'N3V3RENDING', 'NIGHT', 'PAUL', 'PRESENT',
   'RUN', 'RUNRABBIT', 'SCREAM', 'SHADE', 'SHADOW', 'SPIDER', 'SREN', 'SREN16', 'SREN17', 'SREN18', 'TEAR', 'TEARLINER', 'TR33', 'TREE', 'TRUST426', 'WAIL', 'WARNINGBOT']);
 const GHOST_RANDOM_KINDS = ['daisy', 'pbbv', 'statue', 'j3vu', 'echo', 'tiptoe'];   // o ENDISHERE só vem pelos códigos dele (e salas públicas)
 const ghostCode = key => String(key.split(':')[1] || '').toUpperCase();
@@ -83,14 +84,17 @@ const GHOST_CFG = {                       // pace = fica andando de lá pra cá 
   j3vu:   {name: 'J3VU',   pace: 0, walk: 30000, point: 8000},
   echo:   {name: 'ECHO',   pace: 0, walk: 30000, point: 8000},
   tiptoe: {name: 'TIPTOE', pace: 0, walk: 30000, point: 8000},
+  happymonkey: {name: 'HAPPYMONKEY', pace: 0, walk: 0, point: 0, stay: 0},   // local em cada cliente; `stay` sorteado no spawn; quem te pega é o cliente
   endishere: {name: 'ENDISHERE', pace: 0, walk: 0, point: 0, stay: 0}   // fica parado no espelho da city e depois some (sem vítima, sem kick); `stay` é sorteado no spawn
 };
-const GHOST_KINDS = Object.keys(GHOST_CFG);
+const GHOST_KINDS = Object.keys(GHOST_CFG).filter(k => k !== 'happymonkey');   // sorteios públicos e GHOSTPARTY nunca incluem o happymonkey
 // Sorteio: nada de tempo fixo. Cada sala espera um tempo aleatório (min–max, em ms) e aí rola a chance de o fantasma aparecer.
 // Se não aparecer (ou depois que ele sai da sala), sorteia a próxima espera e tenta de novo, pra sempre.
 const GHOST_ROOM_RAND = {min: 8000, max: 90000, chance: 0.8};        // salas com o código DAISY09 / PBBV
 const GHOST_PUBLIC_RAND = {min: 120000, max: 420000, chance: 0.1};   // salas públicas: bem raro (a cada 2–7 min, 10% de chance)
 const GHOST_APPEAR_DELAY = {min: 2000, max: 10000};                  // do "sorteado" até ele nascer de fato
+const GHOST_HM_RAND = {min: 120000, max: 480000, chance: 0.25};     // HAPPYMONKEY: bem raro (a cada 2–8 min, 25% de chance) — só na sala com o código dele
+const GHOST_HM_STAY = {min: 150000, max: 240000};                   // HAPPYMONKEY: quanto tempo fica na sala se não te pegar
 const GHOST_STAY = {min: 60000, max: 180000};                       // ENDISHERE: quanto tempo fica no espelho antes de sumir
 const GHOST_PBBV_PACE = {min: 6000, max: 20000};                     // quanto tempo o PBBV fica andando de lá pra cá antes de ir pra placa
 const rand = (lo, hi) => lo + Math.random() * (hi - lo);
@@ -98,12 +102,13 @@ const ghosts = new Map();
 const ghostNext = new Map();              // sala -> quando rola o próximo sorteio                 // sala -> fantasma ativo
 const ghostMessage = g => ({type: 'ghost', event: 'spawn', kind: g.kind, seed: g.seed, start: g.start, pace: g.pace, walk: g.walk, point: g.point, stay: g.stay || 0, victim: g.victim, t: now()});
 const isPrivate = key => key.startsWith('private:');
-const ghostRand = key => isPrivate(key) ? GHOST_ROOM_RAND : GHOST_PUBLIC_RAND;
+const ghostRand = key => isPrivate(key) ? (GHOST_CODES[ghostCode(key)] === 'happymonkey' ? GHOST_HM_RAND : GHOST_ROOM_RAND) : GHOST_PUBLIC_RAND;
 const ghostKindFor = key => isPrivate(key) ? (GHOST_CODES[ghostCode(key)] || GHOST_RANDOM_KINDS[Math.floor(Math.random() * GHOST_RANDOM_KINDS.length)]) : GHOST_KINDS[Math.floor(Math.random() * GHOST_KINDS.length)];
 const scheduleGhost = key => ghostNext.set(key, now() + rand(ghostRand(key).min, ghostRand(key).max));
 function spawnGhost(key, kind) {
   const g = {kind, seed: Math.floor(Math.random() * 1e6), start: now() + rand(GHOST_APPEAR_DELAY.min, GHOST_APPEAR_DELAY.max), victim: null, ...GHOST_CFG[kind]};
   if (kind === 'endishere') g.stay = Math.round(rand(GHOST_STAY.min, GHOST_STAY.max));
+  if (kind === 'happymonkey') g.stay = Math.round(rand(GHOST_HM_STAY.min, GHOST_HM_STAY.max));
   if (kind === 'pbbv') g.pace = Math.round(rand(GHOST_PBBV_PACE.min, GHOST_PBBV_PACE.max));
   if (!ghosts.has(key)) ghosts.set(key, new Map());
   ghosts.get(key).set(kind, g);                  // sala -> (kind -> ghost): pode ter vários ao mesmo tempo
